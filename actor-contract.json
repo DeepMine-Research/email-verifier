@@ -1,0 +1,56 @@
+{
+  "actor": "deepmine/email-verifier",
+  "verifiedOnUtc": "2026-11-30",
+  "source": "public API",
+  "inputFields": [
+    "emails",
+    "checkSmtp"
+  ],
+  "outputFields": {
+    "email": {
+      "type": "string"
+    },
+    "normalizedEmail": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "status": {
+      "type": "string"
+    },
+    "reason": {
+      "type": "string"
+    },
+    "isValidSyntax": {
+      "type": "boolean"
+    },
+    "hasMx": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "isDisposable": {
+      "type": "boolean"
+    }
+  },
+  "events": [
+    {
+      "key": "apify-default-dataset-item",
+      "name": "Email verification result",
+      "description": "One result for each unique email checked. Duplicate entries and empty inputs are free.",
+      "usdPerEvent": {
+        "FREE": "0.00039",
+        "BRONZE": "0.00039",
+        "SILVER": "0.00035",
+        "GOLD": "0.00029",
+        "PLATINUM": "0.00029",
+        "DIAMOND": "0.00029"
+      },
+      "oneTime": false
+    }
+  ],
+  "defaultBuild": "0.1.16",
+  "pricingEffectiveSince": "2026-11-30T00:27:38.000Z"
+}

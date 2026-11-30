@@ -1,0 +1,16 @@
+{
+  "repo": "email-verifier",
+  "actor": "deepmine/email-verifier",
+  "homepage": "https://apify.com/deepmine/email-verifier",
+  "description": "Email Verifier via Apify, with Python, Node.js, curl, MCP, and n8n examples.",
+  "topics": [
+    "email-verifier",
+    "email-validation",
+    "email-verification",
+    "dns-records",
+    "apify-actor",
+    "apify-api",
+    "mcp-server",
+    "n8n-workflow"
+  ]
+}
