@@ -2,15 +2,18 @@
   "repo": "email-verifier",
   "actor": "deepmine/email-verifier",
   "homepage": "https://apify.com/deepmine/email-verifier",
-  "description": "Email Verifier via Apify, with Python, Node.js, curl, MCP, and n8n examples.",
+  "description": "Email verifier API on Apify: check syntax, typos, MX records and disposable domains before you import a list. Python, Node.js, cURL, n8n and MCP examples.",
   "topics": [
-    "email-verifier",
-    "email-validation",
-    "email-verification",
-    "dns-records",
+    "apify",
     "apify-actor",
-    "apify-api",
-    "mcp-server",
-    "n8n-workflow"
+    "email-verifier",
+    "email-verification",
+    "email-validation",
+    "email-validator",
+    "mx-records",
+    "email-list-cleaning",
+    "email-deliverability",
+    "mcp",
+    "n8n"
   ]
 }
