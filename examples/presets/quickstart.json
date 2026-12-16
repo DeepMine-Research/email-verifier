@@ -1,0 +1,7 @@
+{
+  "emails": [
+    "info@example.com",
+    "not-an-email"
+  ],
+  "checkSmtp": false
+}

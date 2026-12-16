@@ -1,0 +1,8 @@
+{
+  "emails": [
+    "support@example.com",
+    "sales@example.org",
+    "hello@example.net"
+  ],
+  "checkSmtp": true
+}
