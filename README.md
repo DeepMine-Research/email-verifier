@@ -13,7 +13,7 @@ Each snippet runs [Email Verifier](https://apify.com/deepmine/email-verifier) by
 
 Copy your `APIFY_TOKEN` from the [Apify integrations settings](https://console.apify.com/settings/integrations) first.
 
-**Python** (`pip install "apify-client>=3"`)
+**Python** (`pip install "apify-client>=2.5"`)
 
 ```python
 import os
@@ -29,7 +29,9 @@ run = client.actor("57gcWiWYADBqIFIja").call(  # Email Verifier
     },
     max_total_charge_usd=Decimal("0.05"),
 )
-for item in client.dataset(run.default_dataset_id).iterate_items():
+if not isinstance(run, dict):  # apify-client 3 returns an object
+    run = {"defaultDatasetId": run.default_dataset_id}
+for item in client.dataset(run["defaultDatasetId"]).iterate_items():
     print(item)
 ```
 
@@ -73,7 +75,7 @@ Set `APIFY_TOKEN` in your shell using your [Apify integrations settings](https:/
 
 | Client | Install | Run |
 | --- | --- | --- |
-| [Python 3.11+](examples/python/run.py) | `python3 -m pip install 'apify-client>=3,<4'` | `python3 examples/python/run.py` |
+| [Python 3.11+](examples/python/run.py) | `python3 -m pip install 'apify-client>=2.5,<4'` | `python3 examples/python/run.py` |
 | [Node.js 20+](examples/node/run.mjs) | `npm install --no-save --package-lock=false apify-client@2` | `node examples/node/run.mjs` |
 | [curl 7.55+ and Bash](examples/curl/run.sh) | Use the system curl and Bash | `bash examples/curl/run.sh` |
 
@@ -127,9 +129,12 @@ def run_actor(payload, token):
 
     client = ApifyClient(token=token)
     run = client.actor("deepmine/email-verifier").call(run_input=payload)
-    if run is None or run.status != "SUCCEEDED" or not run.default_dataset_id:
+    # apify-client 3 returns the run as an object, older versions as a dict
+    if run is not None and not isinstance(run, dict):
+        run = {"status": run.status, "defaultDatasetId": run.default_dataset_id}
+    if not run or run["status"] != "SUCCEEDED" or not run["defaultDatasetId"]:
         raise RuntimeError("Actor run did not succeed; check Apify Console.")
-    return list(client.dataset(run.default_dataset_id).iterate_items())
+    return list(client.dataset(run["defaultDatasetId"]).iterate_items())
 ```
 
 **Node.js**
