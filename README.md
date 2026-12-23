@@ -1,10 +1,32 @@
 # Email Verifier
 
-Check email syntax, common typos, and domain mail records before importing a list. The examples call the hosted [Apify Actor](https://apify.com/deepmine/email-verifier) and return its default dataset as JSON.
+## Why teams choose Preternix Email Verifier
+
+**From $0.29/1K emails checked, all-in, $0 start, no login.** One price per address, every check included. Call it by its Actor ID:
+
+```python
+run = client.actor("deepmine/email-verifier").call(run_input=run_input)
+```
 
 <!-- price-sync: actor=deepmine/email-verifier -->
-> **All-in price, checked December 15, 2026:** [Email Verifier](https://apify.com/deepmine/email-verifier) costs $0.39 on Free and $0.29 on Business per 1,000 checked emails, duplicates and empty inputs are free, with no start fee.
->
+| Price per 1,000 emails checked | Free | Starter | Scale | Business | Start fee |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **Preternix Email Verifier** | **$0.39** | **$0.39** | **$0.35** | **$0.29** | **$0** |
+
+| | Preternix Email Verifier |
+| --- | --- |
+| You are charged for | Each unique email checked |
+| Free of charge | Duplicates and empty inputs |
+| What you send | `emails` as a list, or `rawText` with pasted text or CSV |
+| What you get | Syntax, domain typos, disposable and shared addresses, mail routing, SPF and DMARC |
+| Not offered | Proof that a single mailbox exists |
+
+USD, Apify Store list prices checked December 22, 2026. You need an Apify account and token to run it.
+
+**Ready to import:** the [n8n workflow](n8n/workflow.json) and [MCP config](mcp/config.json) in this repo. More n8n, Make and MCP files are in [our templates](https://github.com/Preternix/apify-n8n-templates) and on [preternix.com](https://preternix.com/templates/).
+
+Check email syntax, common typos, and domain mail records before importing a list. The examples call the hosted [Apify Actor](https://apify.com/deepmine/email-verifier) and return its default dataset as JSON.
+
 > **Running 100k+ rows a month?** Email [enterprise@preternix.com](mailto:enterprise@preternix.com) for a free 1,000-row side-by-side test and a Business plan cost projection.
 
 ## Copy-paste quickstart
@@ -111,9 +133,9 @@ Selected dataset fields. Availability varies by record and input settings.
 
 ## Pricing
 
-Pricing checked on 2026-12-15 UTC. Prices are in USD per 1,000 events. Your Apify plan determines the tier. Check [current pricing](https://apify.com/deepmine/email-verifier/pricing) before running at scale.
+USD per 1,000 events, checked December 22, 2026. Your Apify plan sets the price. Check [current pricing](https://apify.com/deepmine/email-verifier/pricing) before running at scale.
 
-| Event | FREE | BRONZE | SILVER | GOLD | PLATINUM | DIAMOND | When charged |
+| Event | Free | Starter | Scale | Business | Platinum | Diamond | When charged |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | Email verification result | $0.39 | $0.39 | $0.35 | $0.29 | $0.29 | $0.29 | One result for each unique email checked. Duplicate entries and empty inputs are free. |
 
