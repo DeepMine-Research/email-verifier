@@ -1,6 +1,6 @@
 {
   "actor": "deepmine/email-verifier",
-  "verifiedOnUtc": "2026-11-30",
+  "verifiedOnUtc": "2026-12-25",
   "source": "public API",
   "inputFields": [
     "emails",
@@ -51,6 +51,7 @@
       "oneTime": false
     }
   ],
-  "defaultBuild": "0.1.16",
-  "pricingEffectiveSince": "2026-11-30T00:27:38.000Z"
+  "defaultBuild": "0.1.17",
+  "pricingEffectiveSince": "2026-11-30T00:27:38.000Z",
+  "pricesCheckedOnUtc": "2026-12-25"
 }
